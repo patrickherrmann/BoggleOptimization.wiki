@@ -56,7 +56,9 @@ The hashset is implemented as a large dynamic array. The size of the array is th
 
 ### The Algorithm
 
-Once all the data structures have been set up, the algorithm for solving the board is quite simple. For each letter on the board, we begin traversing the board as a tree (building up our visited tree simultaneously) while also traversing the trie beginning at the root. At each board position, we check if the current trie position contains its letter in its children (using an iterative binary search). If it does, recurse to nearby letters. At any point if we reach a trie node that terminates a word, we check the hash set for the node address. If the word is new, we increment the board's word count and add the word's score to the running total.
+Once all the data structures have been set up, the algorithm for solving the board is quite simple. For each letter on the board, we begin traversing the board as a tree (building up our visited tree simultaneously) while also traversing the trie beginning at the root. At each board position, we check if the current trie position contains its letter in its children (using an iterative binary search). If it does, recurses to nearby letters. 
+
+At any point if we reach a trie node that terminates a word, we check the hash set for the node address. If the word is new, we increment the board's word count and add the word's score to the running total.
 
 After the board has been solved, the word hash is cleared for reuse and the visited position tree is recycled.
 
