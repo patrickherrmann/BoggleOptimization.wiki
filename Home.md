@@ -10,7 +10,7 @@ m n o p
 </code></pre>
 
 
-The goal of players is to find as many words as they can within the grid. To find a word, start at a board position, and travel to any adjacent letter (including diagonally), adding that letter to your word fragment. Once a board position has been used, it cannot be used again in the same word. So in the board above "fin" is a valid word, but "pop" is not. 
+The goal of players is to find as many words as they can within the grid. To find a word, start at a board position, and travel to any adjacent letter (including diagonally), adding that letter to your word fragment. Once a board position has been used, it cannot be used again in the same word. So in the board above "fin" and "knife" are valid words, but "pop" is not. 
 
 ### Scoring
 Words of less than 3 letters do not count.
@@ -25,4 +25,16 @@ Words of less than 3 letters do not count.
 For this project, I've defined "solving" a Boggle board as finding the total number of words in the board and the total number of points summed by all the words. To accomplish board solving as quickly as possible, I've implemented several very specific data structures.
 
 ### The Word List Trie
-The list of words is stored in a trie. There is a root node that has as children nodes for each first letter of a word. Each node has children for each possible next letter based on a word list given. Rather than storing the dictionary as a plain list of words and building the trie by iterating over the words, I designed an alternate format for persisting lists of plain words. 
+The list of words is stored in a trie. There is a root node that has as children nodes for each first letter of a word. Each node has children for each possible next letter based on a word list given. Rather than storing the dictionary as a plain list of words and building the trie by iterating over the words, I designed an alternate format for persisting lists of plain words.
+
+Each node is printed sequentially in the following format. First, the letter it represents is printed. The letter is printed in lowercase, unless it ends a word, in which case it is printed uppercase to indicate such. Next the number of child nodes are printed. To restrict this number to one character (there are 27 possible values here, 0 - 26), it is printed as a subset of ascii, @ - Z. So @ indicates no children, A 1, B 2, and Z 26. So here's an encoding of the words "one", "two", "three", "four", "five":
+
+`~oAnAE@tBwAO@hArAeAEfBoAuAR@iAvAE@`
+
+The '~' at the beginning is the character for the root node, which is arbitrary. Adding the plurals of these words emphasizes the actual compression that occurs as more real words are added:
+
+`oAnAEAS@tBwAOAS@hArAeAEAS@fBoAuARAS@iAvAEAS@`
+
+Adding the words "ones", "twos", "threes", "fours", and "fives" barely grew the code because they are mostly the same. Encoding Scrabble's Tournament Word List (TWL) brings the size of the word list down from about 1.7MB to about 0.7MB. More importantly, the encoded words are much faster to load into the trie data structure. Each child count indicator tells the program exactly how much space to allocate, so the entire trie is read into place with no wasted memory in one quick pass of the encoded words. Loading the word list becomes a negligible startup cost.
+
+Also included in the trie during construction is the precalculated score of each word. Passing in a function to determine the points associated with a given word length, all the scoring is embedded into the trie before any boards are considered. 
