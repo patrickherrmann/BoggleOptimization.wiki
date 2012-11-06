@@ -62,4 +62,4 @@ After the board has been solved, the word hash is cleared for reuse and the visi
 
 ### Performance
 
-Loading the word list, randomizing and solving 1,000,000 boards, and then destroying the data structures takes on average 1 minute and 10 seconds. That's over **14,285** boards per second!
+Loading the word list, randomizing and solving 1,000,000 boards, and then destroying the data structures takes on average 1 minute and 10 seconds on my laptop. That's over **14,285** boards per second!
