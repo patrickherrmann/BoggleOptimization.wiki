@@ -53,3 +53,13 @@ Because the existence of visited position lists is evanescent, the overlapping n
 When solving a board, we aren't forming a list of found words. We are really forming a _set_ of found words. Finding the same word twice in the same board does not add to the word count or the score. To keep track of which words we have already found and to allow for fast storage and lookup, a hashset is implemented. We will take advantage of the fact that the trie is already a _set_ of words. Each word in the trie ends on a unique node, and thus at a unique memory address. We can use this memory address as a hash code for each word. 
 
 The hashset is implemented as a large dynamic array. The size of the array is the next prime number larger than twice the capacity. This ensures that the load factor remains below 50%, and minimizes collisions. Collisions are resolved using quadratic probing, which, combined with the prime table size, is plenty efficient.
+
+### The Algorithm
+
+Once all the data structures have been set up, the algorithm for solving the board is quite simple. For each letter on the board, we begin traversing the board as a tree (building up our visited tree simultaneously) while also traversing the trie beginning at the root. At each board position, we check if the current trie position contains its letter in its children (using an iterative binary search). If it does, recurse to nearby letters. At any point if we reach a trie node that terminates a word, we check the hash set for the node address. If the word is new, we increment the board's word count and add the word's score to the running total.
+
+After the board has been solved, the word hash is cleared for reuse and the visited position tree is recycled.
+
+### Performance
+
+Loading the word list, randomizing and solving 1,000,000 boards, and then destroying the data structures takes on average 1 minute and 10 seconds. That's over **14,285** boards per second!
