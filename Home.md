@@ -46,10 +46,10 @@ When traversing the board, it is essential to keep track of which points have al
 
 The structure is a doubly linked tree, where each node links to its parent, a sibling (if any) and a child (if any). Any reference to a leaf node is essentially a linked list of visited board positions. Using the parent reference as the next node in the list, all lists converge to the root. Keeping a reference to the root node allows traversal to every node, making for easy cleanup of the tree.
 
-Because the existence of visited position lists is evanescent, the overlapping nature of the lists is beneficial. In addition, the tree nodes are internally recycled, so across many board solutions the tree has very little interaction with the runtime heap. This improved long term performance.
+Because the existence of visited position lists is evanescent, the overlapping nature of the lists is beneficial. In addition, the tree nodes are internally recycled, so across many board solutions the tree has very little interaction with the runtime heap. This improves long term performance.
 
 ### The Found Words Hash
 
-When solving a board, we aren't forming a list of found words. We are really forming a _set_ of found words. Finding the same word twice in the same board does not add to the word count or the score. To keep track of which words we have already found and allow for fast storage and lookup, a hashset is implemented. We will take advantage of the fact that the trie is already a _set_ of words. Each word in the trie ends on a unique node, and thus at a unique memory address. We can use this memory address as a hash code for each word. 
+When solving a board, we aren't forming a list of found words. We are really forming a _set_ of found words. Finding the same word twice in the same board does not add to the word count or the score. To keep track of which words we have already found and to allow for fast storage and lookup, a hashset is implemented. We will take advantage of the fact that the trie is already a _set_ of words. Each word in the trie ends on a unique node, and thus at a unique memory address. We can use this memory address as a hash code for each word. 
 
 The hashset is implemented as a large dynamic array. The size of the array is the next prime number larger than twice the capacity. This ensures that the load factor remains below 50%, and minimizes collisions. Collisions are resolved using quadratic probing, which, combined with the prime table size, is plenty efficient.
