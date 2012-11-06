@@ -25,6 +25,7 @@ Words of less than 3 letters do not count.
 For this project, I've defined "solving" a Boggle board as finding the total number of words in the board and the total number of points summed by all the words. To accomplish board solving as quickly as possible, I've implemented several very specific data structures.
 
 ### The Word List Trie
+
 The list of words is stored in a trie. There is a root node that has as children nodes for each first letter of a word. Each node has children for each possible next letter based on a word list given. Rather than storing the dictionary as a plain list of words and building the trie by iterating over the words, I designed an alternate format for persisting lists of plain words.
 
 Each node is printed sequentially in the following format. First, the letter it represents is printed. The letter is printed in lowercase, unless it ends a word, in which case it is printed uppercase to indicate such. Next the number of child nodes are printed. To restrict this number to one character (there are 27 possible values here, 0 - 26), it is printed as a subset of ascii, @ - Z. So @ indicates no children, A 1, B 2, and Z 26. So here's an encoding of the words "one", "two", "three", "four", "five":
@@ -35,6 +36,20 @@ The '~' at the beginning is the character for the root node, which is arbitrary.
 
 `oAnAEAS@tBwAOAS@hArAeAEAS@fBoAuARAS@iAvAEAS@`
 
-Adding the words "ones", "twos", "threes", "fours", and "fives" barely grew the code because they are mostly the same. Encoding Scrabble's Tournament Word List (TWL) brings the size of the word list down from about 1.7MB to about 0.7MB. More importantly, the encoded words are much faster to load into the trie data structure. Each child count indicator tells the program exactly how much space to allocate, so the entire trie is read into place with no wasted memory in one quick pass of the encoded words. Loading the word list becomes a negligible startup cost.
+Adding the words "ones", "twos", "threes", "fours", and "fives" barely grows the code because they are mostly the same. Encoding Scrabble's Tournament Word List (TWL) brings the size of the word list down from about 1.7MB to about 0.7MB. More importantly, the encoded words are much faster to load into the trie data structure. Each child count indicator tells the program exactly how much space to allocate, so the entire trie is read into place with no wasted memory in one quick pass of the encoded words. Loading the word list becomes a negligible startup cost.
 
-Also included in the trie during construction is the precalculated score of each word. Passing in a function to determine the points associated with a given word length, all the scoring is embedded into the trie before any boards are considered. 
+Also included in the trie during construction is the precalculated score of each word. Passing in a function to determine the points associated with a given word length, all the scoring is embedded into the trie before any boards are considered.
+
+### The Visited Position Tree
+
+When traversing the board, it is essential to keep track of which points have already been visited. When we are exploring the board starting at some letter (as we do in our heads when solving manually), we form a tree branching out from that letter. Doubling back to the same branch of the tree is illegal. The data structure reflects this.
+
+The structure is a doubly linked tree, where each node links to its parent, a sibling (if any) and a child (if any). Any reference to a leaf node is essentially a linked list of visited board positions. Using the parent reference as the next node in the list, all lists converge to the root. Keeping a reference to the root node allows traversal to every node, making for easy cleanup of the tree.
+
+Because the existence of visited position lists is evanescent, the overlapping nature of the lists is beneficial. In addition, the tree nodes are internally recycled, so across many board solutions the tree has very little interaction with the runtime heap. This improved long term performance.
+
+### The Found Words Hash
+
+When solving a board, we aren't forming a list of found words. We are really forming a _set_ of found words. Finding the same word twice in the same board does not add to the word count or the score. To keep track of which words we have already found and allow for fast storage and lookup, a hashset is implemented. We will take advantage of the fact that the trie is already a _set_ of words. Each word in the trie ends on a unique node, and thus at a unique memory address. We can use this memory address as a hash code for each word. 
+
+The hashset is implemented as a large dynamic array. The size of the array is the next prime number larger than twice the capacity. This ensures that the load factor remains below 50%, and minimizes collisions. Collisions are resolved using quadratic probing, which, combined with the prime table size, is plenty efficient.
