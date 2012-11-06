@@ -1,0 +1,1 @@
+Welcome to the c-boggle3 wiki!
