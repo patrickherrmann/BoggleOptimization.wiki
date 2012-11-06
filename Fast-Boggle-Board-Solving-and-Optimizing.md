@@ -1,1 +1,0 @@
-This project explores the design of algorithms and structures to aid in solving Boggle boards. 
