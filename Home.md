@@ -1,3 +1,5 @@
+Why boggle? Solving boggle boards in an efficient way is a fun challenge. Searching for very high scoring boggle boards is even more challenging, and a perfect exercise for optimizing problems with large search spaces. The methods applied to solving and optimizing boggle boards are applicable to many real world problems.
+
 ## Boggle
 
 ### Play
