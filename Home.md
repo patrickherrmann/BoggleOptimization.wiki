@@ -50,7 +50,7 @@ The structure is a doubly linked tree, where each node links to its parent, a si
 
 Because the existence of visited position lists is evanescent, the overlapping nature of the lists is beneficial. In addition, the tree nodes are internally recycled, so across many board solutions the tree has very little interaction with the runtime heap. This improves long term performance.
 
-### The Found Words Hash
+### Tracking Found Words
 
 When solving a board, we aren't forming a list of found words. We are really forming a _set_ of found words. Finding the same word twice in the same board does not add to the word count or the score. To keep track of which words we have already found and to allow for fast storage and lookup, I originally implemented a hash set. In it I took advantage of the fact that every word in the dictionary has a unique node in the trie, each with a unique address. I used the address to hash each word.
 
