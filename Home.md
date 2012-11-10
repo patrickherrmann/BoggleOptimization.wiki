@@ -52,9 +52,11 @@ Because the existence of visited position lists is evanescent, the overlapping n
 
 ### The Found Words Hash
 
-When solving a board, we aren't forming a list of found words. We are really forming a _set_ of found words. Finding the same word twice in the same board does not add to the word count or the score. To keep track of which words we have already found and to allow for fast storage and lookup, a hashset is implemented. We will take advantage of the fact that the trie is already a _set_ of words. Each word in the trie ends on a unique node, and thus at a unique memory address. We can use this memory address as a hash code for each word. 
+When solving a board, we aren't forming a list of found words. We are really forming a _set_ of found words. Finding the same word twice in the same board does not add to the word count or the score. To keep track of which words we have already found and to allow for fast storage and lookup, I originally implemented a hash set. In it I took advantage of the fact that every word in the dictionary has a unique node in the trie, each with a unique address. I used the address to hash each word.
 
-The hashset is implemented as a large dynamic array. The size of the array is the next prime number larger than twice the capacity. This ensures that the load factor remains below 50%, and minimizes collisions. Collisions are resolved using quadratic probing, which, combined with the prime table size, is plenty efficient.
+This method was very fast (O(1) lookup time), but I liked the approach in [this blog](http://www.danvk.org/wp/2007-02-10/one-last-boggle-boost/). Instead of using a separate data structure to hold found words, mark them within the trie. Give each board a unique ID and store that within the trie for temporary persistence of which words have already been found.
+
+This approach resulted in a half second speed up for one million solves (versus the hash set).
 
 ### The Algorithm
 
@@ -66,4 +68,4 @@ After the board has been solved, the word hash is cleared for reuse and the visi
 
 ### Performance
 
-Loading the word list, randomizing and solving 1,000,000 boards, and then destroying the data structures takes on average 1 minute and 10 seconds on my laptop. That's over **14,285** boards per second!
+Loading the word list, randomizing and solving 1,000,000 boards, and then destroying the data structures takes on average 1 minute and 9 seconds on my laptop. That's over **14,492** boards per second!
