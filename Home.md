@@ -69,3 +69,15 @@ After the board has been solved, the word hash is cleared for reuse and the visi
 ### Performance
 
 Loading the word list, randomizing and solving 1,000,000 boards, and then destroying the data structures takes on average 66.4 on my laptop. That's over **15,060** boards per second! It can also solve a 100x100 board in about 0.85 seconds.
+
+## Maximizing Board Score
+
+Now that we can solve thousands of boards quickly, we can set a goal: find the highest scoring grid of letters. Brute force is out of the question; there are far too many possible boards for analysis of each. So at this point we get to try out different optimization strategies with our giant search space.
+
+Regardless of the strategy, the results of optimization are very dependent upon the list of words provided. I tested all of the strategies below against several word lists, TWL (Scrabble's tournament word list), enable2k, and yawl. These lists are quite different from each other, so conclusions about a "best board" are not definitive.
+
+### Simulated Annealing
+
+The [simulated annealing](http://en.wikipedia.org/wiki/Simulated_annealing) approach is modeled after the controlled cooling of a material to minimize its defects. The version implemented here is more crude than the pure, academic theory behind simulated annealing, but follows the same basic principles nonetheless.
+
+Here's the basic strategy. Start at a random board. alter it slightly. If the score improved, keep the new board. If the score worsened, accept the new board with probability inversely proportional to how much worse it scored. This causes boards to trend toward better boards, but still back out if they get stuck at local maxima (boards that are not the best possible, but cannot be improved by slight alterations).
