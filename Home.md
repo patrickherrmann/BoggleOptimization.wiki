@@ -5,11 +5,11 @@ Why boggle? Solving boggle boards in an efficient way is a fun challenge. Search
 ### Play
 If you're not familiar with the game of boggle, it consists of a grid of letters. For example:
 
-<pre>a b c d
-e f g h
-i j k l
-m n o p
-</pre>
+
+    a b c d
+    e f g h
+    i j k l
+    m n o p
 
 
 The goal of players is to find as many words as they can within the grid. To find a word, start at a board position, and travel to any adjacent letter (including diagonally), adding that letter to your word fragment. Once a board position has been used, it cannot be used again in the same word. So in the board above "fin" and "knife" are valid words, but "pop" is not. 
@@ -75,6 +75,8 @@ Loading the word list, randomizing and solving 1,000,000 boards, and then destro
 Now that we can solve thousands of boards quickly, we can set a goal: find the highest scoring grid of letters. Brute force is out of the question; there are far too many possible boards for analysis of each. So at this point we get to try out different optimization strategies with our giant search space.
 
 Regardless of the strategy, the results of optimization are very dependent upon the list of words provided. I tested all of the strategies below against several word lists, TWL (Scrabble's tournament word list), enable2k, and yawl. These lists are quite different from each other, so conclusions about a "best board" are not definitive.
+
+There are also 'trimmed' word lists provided. These lists contain only words consisting of the most common letters. For board optimization, it is reasonable to assume the highest scoring board isn't going contain letters like 'j', so we can save a lot of time by eliminating such letters from the search space. Doing so brings our solve rate up to over 50,000 boards per second.
 
 ### Simulated Annealing
 
