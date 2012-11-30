@@ -40,7 +40,7 @@ The '~' at the beginning is the character for the root node, which is arbitrary.
 
 Adding the words "ones", "twos", "threes", "fours", and "fives" barely grows the code because they are mostly the same. Encoding Scrabble's Tournament Word List (TWL) brings the size of the word list down from about 1.7MB to about 0.7MB. More importantly, the encoded words are much faster to load into the trie data structure. Each child count indicator tells the program exactly how much space to allocate, so the entire trie is read into place with no wasted memory in one quick pass of the encoded words. Loading the word list becomes a negligible startup cost.
 
-Also included in the trie during construction is the precalculated score of each word. Passing in a function to determine the points associated with a given word length, all the scoring is embedded into the trie before any boards are considered.
+Also included in the trie during construction is the precalculated score of each word. After passing in a function to determine the points associated with a given word length, all the scoring is embedded into the trie before any boards are considered.
 
 ### The Visited Positions Tree
 
@@ -48,7 +48,7 @@ When traversing the board, it is essential to keep track of which points have al
 
 The structure is a doubly linked tree, where each node links to its parent, a sibling (if any) and a child (if any). Any reference to a leaf node is essentially a linked list of visited board positions. Using the parent reference as the next node in the list, all lists converge to the root. Keeping a reference to the root node allows traversal to every node, making for easy cleanup of the tree.
 
-Because the existence of visited position lists is evanescent, the overlapping nature of the lists is beneficial. In addition, the tree nodes are internally recycled, so across many board solutions the tree has very little interaction with the runtime heap. This improves long term performance.
+Because the existence of visited position lists is evanescent, the overlapping nature of the lists is beneficial. In addition, the tree nodes are internally recycled, so across many board solutions the tree has very little demand from the runtime heap. This improves long term performance.
 
 ### Tracking Found Words
 
@@ -56,11 +56,11 @@ When solving a board, we aren't forming a list of found words. We are really for
 
 This method was very fast (O(1) lookup time), but I liked the approach in [this blog](http://www.danvk.org/wp/2007-02-10/one-last-boggle-boost/). Instead of using a separate data structure to hold found words, mark them within the trie. Give each board a unique ID and store that within the trie for temporary persistence of which words have already been found.
 
-This approach resulted in a half second speed up for one million solves (versus the hash set).
+This approach resulted in a half second speed up for one million solves (versus the hash set). I've kept the hash set around because it will be necessary if any parallelization is to occur.
 
 ### The Algorithm
 
-Once all the data structures have been set up, the algorithm for solving the board is quite simple. For each letter on the board, we begin traversing the board as a tree (building up our visited tree simultaneously) while also traversing the trie beginning at the root. At each board position, we check if the current trie position contains its letter in its children (using an iterative binary search). If it does, recurses to nearby letters. 
+Once all the data structures have been set up, the algorithm for solving the board is quite simple. For each letter on the board, we begin traversing the board as a tree (building up our visited tree simultaneously) while also traversing the trie beginning at the root. At each board position, we check if the current trie position contains its letter in its children (using an iterative binary search). If it does, recurse to nearby letters. 
 
 At any point if we reach a trie node that terminates a word, we check the node for the current board's ID, which would indicate that the word has already been found in this board. If the word is new, we increment the board's word count and add the word's score to the running total.
 
