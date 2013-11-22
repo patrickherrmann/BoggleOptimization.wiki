@@ -96,3 +96,5 @@ Where
 *    T is the current temperature
 
 With this equation, alterations that take away a significant portion of a board's score are very unlikely to be accepted, and alterations that take away a very small percentage of a board's score are very likely to be accepted. Acceptance rates over all decrease as temperature approaches zero.
+
+The best boards found by the algorithm are on the [Findings](https://github.com/patrickherrmann/c-boggle3/wiki/Findings) page
