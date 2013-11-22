@@ -56,7 +56,7 @@ When solving a board, we aren't forming a list of found words. We are really for
 
 This method was very fast (O(1) lookup time), but I liked the approach in [this blog](http://www.danvk.org/wp/2007-02-10/one-last-boggle-boost/). Instead of using a separate data structure to hold found words, mark them within the trie. Give each board a unique ID and store that within the trie for temporary persistence of which words have already been found.
 
-This approach resulted in a half second speed up for one million solves (versus the hash set). I've kept the hash set around because it will be necessary if any parallelization is to occur.
+This approach resulted in a half second speed up for one million solves (versus the hash set). It also provides an easy way to retrieve a list of found words after a board has been solved. I've kept the hash set around because it will be necessary if any parallelization is to occur.
 
 ### The Algorithm
 
