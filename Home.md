@@ -76,10 +76,12 @@ Now that we can solve thousands of boards quickly, we can set a goal: find the h
 
 Regardless of the strategy, the results of optimization are very dependent upon the list of words provided. I tested all of the strategies below against several word lists, TWL (Scrabble's tournament word list), enable2k, and yawl. These lists are quite different from each other, so conclusions about a "best board" are not definitive.
 
-There are also 'trimmed' word lists provided. These lists contain only words consisting of the most common letters. For board optimization, it is reasonable to assume the highest scoring board isn't going contain letters like 'j', so we can save a lot of time by eliminating such letters from the search space. Doing so brings our solve rate up to over 50,000 boards per second.
+There are also 'trimmed' word lists provided. These lists contain only words consisting of the most common letters. For board optimization, it is reasonable to assume the highest scoring board isn't going contain letters like 'j', so we can save a lot of time by eliminating such letters from the search space.
 
 ### Simulated Annealing
 
-The [simulated annealing](http://en.wikipedia.org/wiki/Simulated_annealing) approach is modeled after the controlled cooling of a material to minimize its defects. The version implemented here is more crude than the pure, academic theory behind simulated annealing, but follows the same basic principles nonetheless.
+The [simulated annealing](http://en.wikipedia.org/wiki/Simulated_annealing) approach is modeled after the controlled cooling of a material to minimize its defects. In a nutshell, you take a random board and alter it slightly. If the altered board is better, keep it. If it is worse, measure how much worse it is. Accept the worse board with probability inversely proportional to how much worse the board is. This acceptance allows the algorithm to back out of local maxima and continue exploring the search space.
 
-Here's the basic strategy. Start at a random board. alter it slightly. If the score improved, keep the new board. If the score worsened, accept the new board with probability inversely proportional to how much worse it scored. This causes boards to trend toward better boards, but still back out if they get stuck at local maxima (boards that are not the best possible, but cannot be improved by slight alterations).
+When the algorithm first starts, we want it to do a wide sweep of the search space. As it narrows in on a better neighborhood of boards, we want it wandering to be a more restrained. This is where the temperature parameter of simulated annealing comes into play.
+
+In a physical system, the goal is to minimize energy. For our purposes we want to maximize board score. 
