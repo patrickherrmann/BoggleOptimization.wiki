@@ -1,6 +1,6 @@
 I optimized boards according to three widely used lexicons. Enable2k is the most stringent, Scrabble's TWL is somewhere in the middle, and YAWL is the most permissive.
 
-## TWL
+## YAWL
 
 <pre>
 s r e s 
