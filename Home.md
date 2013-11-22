@@ -82,6 +82,14 @@ There are also 'trimmed' word lists provided. These lists contain only words con
 
 The [simulated annealing](http://en.wikipedia.org/wiki/Simulated_annealing) approach is modeled after the controlled cooling of a material to minimize its defects. In a nutshell, you take a random board and alter it slightly. If the altered board is better, keep it. If it is worse, measure how much worse it is. Accept the worse board with probability inversely proportional to how much worse the board is. This acceptance allows the algorithm to back out of local maxima and continue exploring the search space.
 
-When the algorithm first starts, we want it to do a wide sweep of the search space. As it narrows in on a better neighborhood of boards, we want it wandering to be a more restrained. This is where the temperature parameter of simulated annealing comes into play.
+When the algorithm first starts, we want it to do a wide sweep of the search space. As it narrows in on a better neighborhood of boards, we want it wandering to be a more restrained. This is where the temperature parameter of simulated annealing comes into play. When the algorithm starts, we set the system at some temperature T. When choosing whether or not to accept a worse board, increase the probability proportional to T. As we analyze boards, we gradually decrease T until it reaches zero, at which point the algorithm halts. 
 
-In a physical system, the goal is to minimize energy. For our purposes we want to maximize board score. 
+The most sensitive part of the algorithm is the equation for determining the probability of accepting a worse board. I used the following equation:
+
+    P = e^(-D / (A * C * T))
+
+Where P is the probability of accepting the altered board;
+D is the difference in score between the current board and the altered board;
+A is a constant representing the percentage of points lost by altering a board at maximum temperature at which the probability becomes 1/e. It is used to calibrate between points and probability. I've experimentally found it best at around 10%;
+C is the score of the current board;
+T is the current temperature.
