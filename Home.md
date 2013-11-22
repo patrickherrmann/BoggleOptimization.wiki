@@ -88,8 +88,11 @@ The most sensitive part of the algorithm is the equation for determining the pro
 
     P = e^(-D / (A * C * T))
 
-Where P is the probability of accepting the altered board;
-D is the difference in score between the current board and the altered board;
-A is a constant representing the percentage of points lost by altering a board at maximum temperature at which the probability becomes 1/e. It is used to calibrate between points and probability. I've experimentally found it best at around 10%;
-C is the score of the current board;
-T is the current temperature.
+Where 
+*    P is the probability of accepting the altered board
+*    D is the difference in score between the current board and the altered board
+*    A is a constant representing the percentage of points lost by altering a board at maximum temperature at which the probability becomes 1/e. It is used to calibrate between points and probability. I've experimentally found it best at around 10%
+*    C is the score of the current board
+*    T is the current temperature
+
+With this equation, alterations that take away a significant portion of a board's score are very unlikely to be accepted, and alterations that take away a very small percentage of a board's score are very likely to be accepted. Acceptance rates over all decrease as temperature approaches zero.
