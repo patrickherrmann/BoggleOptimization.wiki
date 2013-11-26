@@ -95,4 +95,12 @@ Where
 
 With this equation, alterations that take away a significant portion of a board's score are very unlikely to be accepted, and alterations that take away a very small percentage of a board's score are very likely to be accepted. Acceptance rates over all decrease as temperature approaches zero.
 
-The best boards found by the algorithm are on the [Findings](https://github.com/patrickherrmann/c-boggle3/wiki/Findings) page
+The best boards found by the algorithm are on the [Findings](https://github.com/patrickherrmann/c-boggle3/wiki/Findings) page.
+
+### A Genetic Algorithm
+
+A [Genetic Algorithm](http://en.wikipedia.org/wiki/Genetic_algorithm) mimics biology by evolving a solution by means of natural selection. My initial approach is a naive implementation, but a good starting point for experimenting with the algorithm's many parameters.
+
+I first create a population of random boards (chromosomes). On successive generations, I sort the population by board score (fitness). I kill off the weaker half of the population, and repopulate with offspring of the parent boards. To create offspring, successive strong boards are paired up, randomly combined, and slightly mutated to form a child. Each pair of strong boards contributes two children to the population, bring the gene pool back to its original size. Successive generations trend toward better boards.
+
+This algorithm can be improved in a number of ways. The main obstacle with the algorithm (and with genetic algorithms in general) is premature convergence of the population toward some local maximum. As boards get better they get more similar; their offspring have less diversity. The algorithm can be improved by guarding against incestuous boggle board reproduction.  
