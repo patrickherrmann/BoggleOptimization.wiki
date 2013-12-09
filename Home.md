@@ -84,7 +84,7 @@ When the algorithm first starts, we want it to do a wide sweep of the search spa
 
 The most sensitive part of the algorithm is the equation for determining the probability of accepting a worse board. I used the following equation:
 
-    P = e^(-D / (A * C * T))
+    P = exp(-D / (A * C * T))
 
 Where 
 *    P is the probability of accepting the altered board
@@ -103,4 +103,81 @@ A [Genetic Algorithm](http://en.wikipedia.org/wiki/Genetic_algorithm) mimics bio
 
 I first create a population of random boards (chromosomes). On successive generations, I sort the population by board score (fitness). I kill off the weaker half of the population, and repopulate with offspring of the parent boards. To create offspring, successive strong boards are paired up, randomly combined, and slightly mutated to form a child. Each pair of strong boards contributes two children to the population, bring the gene pool back to its original size. Successive generations trend toward better boards.
 
-This algorithm can be improved in a number of ways. The main obstacle with the algorithm (and with genetic algorithms in general) is premature convergence of the population toward some local maximum. As boards get better they get more similar; their offspring have less diversity. The algorithm can be improved by guarding against incestuous boggle board reproduction.  
+This algorithm can be improved in a number of ways. The main obstacle with the algorithm (and with genetic algorithms in general) is premature convergence of the population toward some local maximum. As boards get better they get more similar; their offspring have less diversity. The algorithm can be improved by guarding against incestuous boggle board reproduction.
+
+### Algorithm Comparison
+
+I ran each algorithm for a finite number of board solves against each lexicon. The table below shows the average of ten runs at 100,000 solves:
+
+<table>
+<tr>
+<th></th>
+<th>Simulated Annealing</th>
+<th>Genetic Algorithm</th>
+</tr>
+<tr>
+<th>enable2k</th>
+<td>3436</td>
+<td>3249</td>
+</tr>
+<tr>
+<th>twl</th>
+<td>3572</td>
+<td>3156</td>
+</tr>
+<tr>
+<th>yawl</th>
+<td>4333</td>
+<td>3732</td>
+</tr>
+</table>
+
+Comparing the average score found by the algorithm to the optimal score for the lexicon yields the following percent error:
+
+<table>
+<tr>
+<th></th>
+<th>Simulated Annealing</th>
+<th>Genetic Algorithm</th>
+</tr>
+<tr>
+<th>enable2k</th>
+<td>5.2</td>
+<td>10.4</td>
+</tr>
+<tr>
+<th>twl</th>
+<td>3.5</td>
+<td>14.7</td>
+</tr>
+<tr>
+<th>yawl</th>
+<td>4.2</td>
+<td>17.6</td>
+</tr>
+</table>
+
+The average running time for each of these tests were as follows:
+
+<table>
+<tr>
+<th></th>
+<th>Simulated Annealing</th>
+<th>Genetic Algorithm</th>
+</tr>
+<tr>
+<th>enable2k</th>
+<td>50.3</td>
+<td>46.3</td>
+</tr>
+<tr>
+<th>twl</th>
+<td>52.1</td>
+<td>47.4</td>
+</tr>
+<tr>
+<th>yawl</th>
+<td>60.8</td>
+<td>56.6</td>
+</tr>
+</table>
