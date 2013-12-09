@@ -242,6 +242,6 @@ I've tweaked these parameters through experimentation to arrive at a configurati
 
 ### References
 These folks have made optimized boggle solvers and written about their search for dense boggle boards. Their research inspired my own investigation.
--   [danvk](http://www.danvk.org/wp/2009-08-04/solving-boggle-by-taking-option-three/)
+-   [danvk](http://www.danvk.org/wp/category/boggle/)
 -   [Chuong Do](http://www.gtoal.com/scrabble/chuong_do/boggle.html)
 -   [JohnPaul Adamovsky](http://pages.pathcom.com/~vadco/deep.html)
