@@ -99,7 +99,7 @@ The best boards found by the algorithm are on the [Findings](https://github.com/
 
 ### A Genetic Algorithm
 
-A [Genetic Algorithm](http://en.wikipedia.org/wiki/Genetic_algorithm) mimics biology by evolving a solution by means of natural selection. My initial approach is a naive implementation, but a good starting point for experimenting with the algorithm's many parameters.
+A [genetic algorithm](http://en.wikipedia.org/wiki/Genetic_algorithm) mimics biology by evolving a solution by means of natural selection. My initial approach is a naive implementation, but a good starting point for experimenting with the algorithm's many parameters.
 
 I first create a population of random boards (chromosomes). On successive generations, I sort the population by board score (fitness). I kill off the weaker half of the population, and repopulate with offspring of the parent boards. To create offspring, successive strong boards are paired up, randomly combined, and slightly mutated to form a child. Each pair of strong boards contributes two children to the population, bringing the gene pool back to its original size. Successive generations trend toward better boards.
 
