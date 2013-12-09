@@ -38,7 +38,7 @@ The '~' at the beginning is the character for the root node, which is arbitrary.
 
 `oAnAEAS@tBwAOAS@hArAeAEAS@fBoAuARAS@iAvAEAS@`
 
-Adding the words "ones", "twos", "threes", "fours", and "fives" barely grows the code because they are mostly the same. Encoding Scrabble's Tournament Word List (TWL) brings the size of the word list down from about 1.7MB to about 0.7MB. More importantly, the encoded words are much faster to load into the trie data structure. Each child count indicator tells the program exactly how much space to allocate, so the entire trie is read into place with no wasted memory in one quick pass of the encoded words. Loading the word list becomes a negligible startup cost.
+Adding the words "ones", "twos", "threes", "fours", and "fives" barely grows the code because they are mostly the same. Encoding Scrabble's Tournament Word List (TWL) brings the size of the word list down from about 1.7MB to about 0.7MB. More importantly, the encoded words are much faster to load into the trie data structure. Each child count indicator tells the program exactly how much space to allocate, so the entire trie is read into place with no wasted memory in one quick pass of the encoded words. Loading the word list becomes a negligible startup cost. A utility for encoding/decoding word lists is included in the repository.
 
 Also included in the trie during construction is the precalculated score of each word. After passing in a function to determine the points associated with a given word length, all the scoring is embedded into the trie before any boards are considered.
 
@@ -74,7 +74,7 @@ Now that we can solve thousands of boards quickly, we can set a goal: find the h
 
 Regardless of the strategy, the results of optimization are very dependent upon the list of words provided. I tested all of the strategies below against several lexicons; Enable2k (a free, standard English word list), TWL (Scrabble's tournament word list), and YAWL (Yet Another Word List). These lists are quite different from each other, so conclusions about a "best board" are not definitive.
 
-There are also 'trimmed' word lists provided. These lists contain only words consisting of the most common letters. For board optimization, it is reasonable to assume the highest scoring board isn't going contain letters like 'j', so we can save a lot of time by eliminating such letters from the search space.
+There are also 'trimmed' word lists provided. These lists contain only words consisting of the most common letters. For board optimization, it is reasonable to assume the highest scoring board isn't going contain letters like 'j', so we can save a lot of time by eliminating such letters from the search space. The repository contains a small ruby program that trims word lists.
 
 ### Simulated Annealing
 
