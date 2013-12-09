@@ -105,6 +105,54 @@ I first create a population of random boards (chromosomes). On successive genera
 
 This algorithm can be improved in a number of ways. The main obstacle with the algorithm (and with genetic algorithms in general) is premature convergence of the population toward some local maximum. As boards get better they get more similar; their offspring have less diversity. The algorithm can be improved by guarding against incestuous boggle board reproduction.
 
+### Best Boards
+
+I optimized boards according to three widely used lexicons. Enable2k is the most stringent, Scrabble's TWL is somewhere in the middle, and YAWL is the most permissive. Here are the best boards I've found:
+
+<table>
+<tr>
+<th>Enable2k</th>
+<td>
+<pre>
+p l s t 
+e a i e 
+r t n r 
+s g e s 
+Words: 1045
+Score: 3625
+</pre>
+</td>
+</tr>
+<tr>
+<th>TWL</th>
+<td>
+<pre>
+a r e s 
+s t a p 
+e n i l 
+d r e s 
+Words: 1152
+Score: 3701
+</pre>
+</td>
+</tr>
+<tr>
+<th>YAWL</th>
+<td>
+<pre>
+s r e s 
+g t a p 
+e n i l 
+s r e s 
+Words: 1414
+Score: 4527
+</pre>
+</td>
+</tr>
+</table>
+
+My Enable2k results agree with [danvk](http://www.danvk.org/wp/2009-08-04/solving-boggle-by-taking-option-three/) and my YAWL results agree with [Chuong Do](http://www.gtoal.com/scrabble/chuong_do/boggle.html).
+
 ### Algorithm Comparison
 
 I ran each algorithm for a finite number of board solves against each lexicon. The table below shows the average of ten runs at 100,000 solves:
@@ -116,17 +164,17 @@ I ran each algorithm for a finite number of board solves against each lexicon. T
 <th>Genetic Algorithm</th>
 </tr>
 <tr>
-<th>enable2k</th>
+<th>Enable2k</th>
 <td>3436</td>
 <td>3249</td>
 </tr>
 <tr>
-<th>twl</th>
+<th>TWL</th>
 <td>3572</td>
 <td>3156</td>
 </tr>
 <tr>
-<th>yawl</th>
+<th>YAWL</th>
 <td>4333</td>
 <td>3732</td>
 </tr>
@@ -143,17 +191,17 @@ Comparing the average score found by the algorithm to the optimal score for the 
 <th>Genetic Algorithm</th>
 </tr>
 <tr>
-<th>enable2k</th>
+<th>Enable2k</th>
 <td>5.2</td>
 <td>10.4</td>
 </tr>
 <tr>
-<th>twl</th>
+<th>TWL</th>
 <td>3.5</td>
 <td>14.7</td>
 </tr>
 <tr>
-<th>yawl</th>
+<th>YAWL</th>
 <td>4.2</td>
 <td>17.6</td>
 </tr>
@@ -170,17 +218,17 @@ The average running time (in seconds) for each of these tests were as follows:
 <th>Genetic Algorithm</th>
 </tr>
 <tr>
-<th>enable2k</th>
+<th>Enable2k</th>
 <td>50.3</td>
 <td>46.3</td>
 </tr>
 <tr>
-<th>twl</th>
+<th>TWL</th>
 <td>52.1</td>
 <td>47.4</td>
 </tr>
 <tr>
-<th>yawl</th>
+<th>YAWL</th>
 <td>60.8</td>
 <td>56.6</td>
 </tr>
@@ -193,3 +241,9 @@ The genetic algorithm finishes running more quickly than simulated annealing. Th
 Both optimization algorithms are very configurable. Simulated annealing is affected by the acceptance constant I called A in the acceptance probability equation above. The genetic algorithm is affected by the choice of population size. Both algorithms are affected by the mutation rate; when slightly altering a board, how different should it be on average?
 
 I've tweaked these parameters through experimentation to arrive at a configuration that performs well. It would be nice, however, to have more confidence that the parameters result in the strongest optimization algorithm for this problem. It is likely that there are different optimal constants for each lexicon, even. I'd like to treat the problem of finding algorithm parameters as its own optimization problem. Perhaps a set of simulated annealing parameters could be treated as a chromosome, and a genetic algorithm could be used to evolve an optimal simulated annealing algorithm for optimizing board score... These ideas sound fun but they require a lot of computing time, so I'll have to put them off for now.
+
+### References
+These folks have made optimized boggle solvers and written about their search for dense boggle boards. Their research inspired my own investigation.
+-   [danvk](http://www.danvk.org/wp/2009-08-04/solving-boggle-by-taking-option-three/)
+-   [Chuong Do](http://www.gtoal.com/scrabble/chuong_do/boggle.html)
+-   [JohnPaul Adamovsky](http://pages.pathcom.com/~vadco/deep.html)
