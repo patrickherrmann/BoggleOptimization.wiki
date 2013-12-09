@@ -44,9 +44,9 @@ Also included in the trie during construction is the precalculated score of each
 
 ### The Visited Positions Tree
 
-When traversing the board, it is essential to keep track of which points have already been visited. When we are exploring the board starting at some letter (as we do in our heads when solving manually), we form a tree branching out from that letter. Doubling back to the same branch of the tree is illegal. The data structure reflects this.
+When traversing the board, it is essential to keep track of which points have already been visited. When we are exploring the board starting at some letter (as we do in our heads when solving manually), we form a tree branching out from that letter. Doubling back to the same branch of the tree is illegal. The data structure is designed to reflect this.
 
-The structure is a doubly linked tree, where each node links to its parent, a sibling (if any) and a child (if any). Any reference to a leaf node is essentially a linked list of visited board positions. Using the parent reference as the next node in the list, all lists converge to the root. Keeping a reference to the root node allows traversal to every node, making for easy cleanup of the tree.
+The structure is a doubly linked tree, where each node links to its parent, a sibling (if any) and a child (if any). With this structure, any reference to a leaf node can be treated as a linked list of visited board positions. Using the parent reference as the next node in the list, all lists converge to the root. Keeping a reference to the root node allows traversal to every node, making for easy cleanup of the tree.
 
 Because the existence of visited position lists is evanescent, the overlapping nature of the lists is beneficial. In addition, the tree nodes are internally recycled, so across many board solutions the tree has very little demand from the runtime heap. This improves long term performance.
 
@@ -54,13 +54,13 @@ Because the existence of visited position lists is evanescent, the overlapping n
 
 When solving a board, we aren't forming a list of found words. We are really forming a _set_ of found words. Finding the same word twice in the same board does not add to the word count or the score. To keep track of which words we have already found and to allow for fast storage and lookup, I originally implemented a hash set. In it I took advantage of the fact that every word in the dictionary has a unique node in the trie, each with a unique address. I used the address to hash each word.
 
-This method was very fast (O(1) lookup time), but I liked the approach in [this blog](http://www.danvk.org/wp/2007-02-10/one-last-boggle-boost/). Instead of using a separate data structure to hold found words, mark them within the trie. Give each board a unique ID and store that within the trie for temporary persistence of which words have already been found.
+This method was very fast (O(1) lookup time), but I liked the approach in [this blog](http://www.danvk.org/wp/2007-02-10/one-last-boggle-boost/). Instead of using a separate data structure to hold found words, mark them within the trie itself. Give each board a unique ID and store that within the trie for temporary persistence of which words have already been found.
 
-This approach resulted in a half second speed up for one million solves (versus the hash set). It also provides an easy way to retrieve a list of found words after a board has been solved. I've kept the hash set around because it will be necessary if any parallelization is to occur.
+This approach resulted in a half second speed up for one million solves (versus the hash set). It also provides an easy way to retrieve a list of found words after a board has been solved; recursively traverse the trie, building up words along the way, and print the word whenever you reach a node with the ID of the most recently solved board.
 
 ### The Algorithm
 
-Once all the data structures have been set up, the algorithm for solving the board is quite simple. For each letter on the board, we begin traversing the board as a tree (building up our visited tree simultaneously) while also traversing the trie beginning at the root. At each board position, we check if the current trie position contains its letter in its children (using an iterative binary search). If it does, recurse to nearby letters. 
+Once all the data structures have been set up, the algorithm for solving the board is quite simple. For each letter on the board, we begin traversing the board as a tree (building up our visited tree simultaneously) while also traversing the trie beginning at the root. At each board position, we check if the current trie position contains its letter in its children (using an iterative binary search). If it does, recurse to nearby letters.
 
 At any point if we reach a trie node that terminates a word, we check the node for the current board's ID, which would indicate that the word has already been found in this board. If not, the word is new, so we increment the board's word count and add the word's score to the running total.
 
@@ -70,9 +70,9 @@ Loading the word list, randomizing and solving 1,000,000 boards against the enab
 
 ## Maximizing Board Score
 
-Now that we can solve thousands of boards quickly, we can set a goal: find the highest scoring grid of letters. Brute force is out of the question; there are far too many possible boards for analysis of each. So at this point we get to try out different optimization strategies with our giant search space.
+Now that we can solve thousands of boards quickly, we can set a goal: find the highest scoring grid of letters. Brute force is out of the question; there are far too many possible boards for analysis of each, even with our fast solver. So at this point we get to try out different optimization strategies with our giant search space.
 
-Regardless of the strategy, the results of optimization are very dependent upon the list of words provided. I tested all of the strategies below against several word lists, TWL (Scrabble's tournament word list), enable2k, and yawl. These lists are quite different from each other, so conclusions about a "best board" are not definitive.
+Regardless of the strategy, the results of optimization are very dependent upon the list of words provided. I tested all of the strategies below against several lexicons; Enable2k (a free, standard English word list), TWL (Scrabble's tournament word list), and YAWL (Yet Another Word List). These lists are quite different from each other, so conclusions about a "best board" are not definitive.
 
 There are also 'trimmed' word lists provided. These lists contain only words consisting of the most common letters. For board optimization, it is reasonable to assume the highest scoring board isn't going contain letters like 'j', so we can save a lot of time by eliminating such letters from the search space.
 
@@ -80,22 +80,20 @@ There are also 'trimmed' word lists provided. These lists contain only words con
 
 The [simulated annealing](http://en.wikipedia.org/wiki/Simulated_annealing) approach is modeled after the controlled cooling of a material to minimize its defects. In a nutshell, you take a random board and alter it slightly. If the altered board is better, keep it. If it is worse, measure how much worse it is. Accept the worse board with probability inversely proportional to how much worse the board is. This acceptance allows the algorithm to back out of local maxima and continue exploring the search space.
 
-When the algorithm first starts, we want it to do a wide sweep of the search space. As it narrows in on a better neighborhood of boards, we want it wandering to be a more restrained. This is where the temperature parameter of simulated annealing comes into play. When the algorithm starts, we set the system at some temperature T. When choosing whether or not to accept a worse board, increase the probability proportional to T. As we analyze boards, we gradually decrease T until it reaches zero, at which point the algorithm halts. 
+When the algorithm first starts, we want it to do a wide sweep of the search space. As it narrows in on a better neighborhood of boards, we want its wandering to be a more restrained. This is where the temperature parameter of simulated annealing comes into play. When the algorithm starts, we set the system at some temperature T. When choosing whether or not to accept a worse board, increase the probability proportional to T. As we analyze boards, we gradually decrease T until it reaches zero, at which point the algorithm halts. Effectively the algorithm starts out frequently accepting worse boards, but by the end it hardly ever accepts worse boards.
 
-The most sensitive part of the algorithm is the equation for determining the probability of accepting a worse board. I used the following equation:
+The most sensitive part of the algorithm is the equation for determining the probability of accepting a worse board. I crafted the following equation:
 
     P = exp(-D / (A * C * T))
 
 Where 
-*    P is the probability of accepting the altered board
-*    D is the difference in score between the current board and the altered board
-*    A is a constant representing the percentage of points lost by altering a board at maximum temperature at which the probability becomes 1/e. It is used to calibrate between points and probability. I've experimentally found it best at around 10%
-*    C is the score of the current board
-*    T is the current temperature
+*    P is the probability of accepting the altered board.
+*    D is the difference in score between the current board and the altered board.
+*    A is a constant representing the percentage of points lost by altering a board at maximum temperature at which the probability becomes 1/e. It is used to calibrate between points and probability. I've experimentally found it best at around 10% (At max temperature, a loss of 10% of points will be accepted about 37% of the time).
+*    C is the score of the current board.
+*    T is the current temperature.
 
 With this equation, alterations that take away a significant portion of a board's score are very unlikely to be accepted, and alterations that take away a very small percentage of a board's score are very likely to be accepted. Acceptance rates over all decrease as temperature approaches zero.
-
-The best boards found by the algorithm are on the [Findings](https://github.com/patrickherrmann/c-boggle3/wiki/Findings) page.
 
 ### A Genetic Algorithm
 
