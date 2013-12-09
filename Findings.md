@@ -1,3 +1,5 @@
+## Best Boards
+
 I optimized boards according to three widely used lexicons. Enable2k is the most stringent, Scrabble's TWL is somewhere in the middle, and YAWL is the most permissive. Here are the best boards I've found:
 
 ### Enable2k
