@@ -132,6 +132,8 @@ I ran each algorithm for a finite number of board solves against each lexicon. T
 </tr>
 </table>
 
+My simulated annealing implementation provides a better average score than my genetic algorithm implementation against each lexicon.
+
 Comparing the average score found by the algorithm to the optimal score for the lexicon yields the following percent error:
 
 <table>
@@ -157,7 +159,9 @@ Comparing the average score found by the algorithm to the optimal score for the 
 </tr>
 </table>
 
-The average running time for each of these tests were as follows:
+Interestingly, simulated annealing is relatively unaffected by the change in lexicon versus the genetic algorithm. As the lexicons become more permissive, simulated annealing produces better boards using the same number of solves. The genetic algorithm, however, has trouble producing higher scoring boards against a more permissive lexicon.
+
+The average running time (in seconds) for each of these tests were as follows:
 
 <table>
 <tr>
@@ -181,3 +185,5 @@ The average running time for each of these tests were as follows:
 <td>56.6</td>
 </tr>
 </table>
+
+The genetic algorithm finishes running more quickly than simulated annealing. The reason for this lies in the fact that solving a board is not a constant time operation. Boards with higher scores require more traversal of the data structures, and thus take longer to solve. The shorter running time of the genetic algorithm tells us, then, that more of its solves are used against lower-scoring boards.
