@@ -66,7 +66,7 @@ At any point if we reach a trie node that terminates a word, we check the node f
 
 ### Performance
 
-Loading the word list, randomizing and solving 1,000,000 boards against the enable2k lexicon, and then destroying the data structures takes on average 44.2 seconds on my laptop. That's about **22,600** boards per second! It can also solve a 100x100 board in about 0.85 seconds.
+Loading the word list, randomizing and solving 1,000,000 boards against the enable2k lexicon, and then destroying the data structures takes on average 44.2 seconds on my laptop. That's about **22,600** boards per second! It can also solve a 100x100 board in about 0.75 seconds.
 
 ## Maximizing Board Score
 
