@@ -107,7 +107,20 @@ Because crossover is fairly ineffective in the domain of Boggle boards, I ditche
 
 I also experimented with how much of the population to kill off. Killing off half is simple because you can mutate each of the survivors once to fill in the population again. To add more diversity to the search, however, you can keep, say, 20% of the population and fill in the 80% by repeatedly mutating the fittest 20%. This approach allows for more flexibility in the diversity of the population between generations.
 
-An addition strategy I tried was to add multiple tiers of mutation to a population. Say we decide to keep 20% of the population, which we will call tier 1. We fill in the next 20% by mutating each of the boards in tier 1, and call these mutated boards tier 2. We fill in the next 20% (tier 3) by mutating tier 2. These boards will be further from the optimal tier than the previous tier. We continue this process until the population is back at its original size. The advantage to this method is that you get several levels of diversity in your population. You keep your best boards, you add some slightly changed ones, and some more generously changed ones. You can try to improve your best boards while simultaneously probing other further boards to potentially avoid local maxima.  
+An addition strategy I tried was to add multiple tiers of mutation to a population. Say we decide to keep 20% of the population, which we will call tier 1. We fill in the next 20% by mutating each of the boards in tier 1, and call these mutated boards tier 2. We fill in the next 20% (tier 3) by mutating tier 2. These boards will be further from the optimal tier than the previous tier. We continue this process until the population is back at its original size. The advantage to this method is that you get several levels of diversity in your population. You keep your best boards, you add some slightly changed ones, and some more generously changed ones. You can try to improve your best boards while simultaneously probing other further boards to potentially avoid local maxima.
+
+### Going Meta
+
+The genetic algorithm I implemented has several parameters:
+-    The amount of mutation that occurs at each step
+-    The percentage of fit boards to keep
+-    The size of the population compared to how many generations the algorithm runs for
+
+The success of the algorithm is very sensitive to these parameters. I had chosen these values through guesswork and light experimentation, but they could be chosen much more scientifically. In fact, the parameters themselves can be evolved by a second genetic algorithm.
+
+I created a population of parameters, and ran a simpler version of the genetic algorithm on them. The fitness of the parameters is determined by running a couple instances of the board optimization algorithm with those parameters, and taking the average best score. This is very computationally expensive, since we're running generations of generations.
+
+Evolving an empirically good set of parameters improved the performance of the algorithm, but I could never get it to outperform simulated annealing.
 
 ### Best Boards
 
