@@ -97,11 +97,17 @@ With this equation, alterations that take away a significant portion of a board'
 
 ### A Genetic Algorithm
 
-A [genetic algorithm](http://en.wikipedia.org/wiki/Genetic_algorithm) mimics biology by evolving a solution by means of natural selection. My initial approach is a naive implementation, but a good starting point for experimenting with the algorithm's many parameters.
+A [genetic algorithm](http://en.wikipedia.org/wiki/Genetic_algorithm) mimics biology by evolving a solution by means of natural selection. I've tried a few versions to try to maximize the score that can be reached in the shortest amount of time.
 
-I first create a population of random boards (chromosomes). On successive generations, I sort the population by board score (fitness). I kill off the weaker half of the population, and repopulate with offspring of the parent boards. To create offspring, successive strong boards are paired up, randomly combined, and slightly mutated to form a child. Each pair of strong boards contributes two children to the population, bringing the gene pool back to its original size. Successive generations trend toward better boards.
+My first approach was to mimic our own (human) style of evolution. I started by creating a random population of boards. I then ranked the boards by their score, which represents their fitness as an individual. I killed off the weaker half of the population, and then filled it back in by "breeding" new ones. I paired up high scoring boards, performed a crossover by randomly combining them, and added some possible mutations to the offspring.
 
-This algorithm can be improved in a number of ways. The main obstacle with the algorithm (and with genetic algorithms in general) is premature convergence of the population toward some local maximum. As boards get better they get more similar; their offspring have less diversity. The algorithm can be improved by guarding against incestuous boggle board reproduction.
+This method found some good boards, but had some problems. The population tended to converge pretty quickly at a local maximum, so randomly combining boards didn't add any variation and stagnated search (this problem is essentially incest).
+
+Because crossover is fairly ineffective in the domain of Boggle boards, I ditched it and instead modeled asexual reproduction. The premise is the same, but the killed off population is replaced by simply mutating the surviving individuals; no crossover is performed.
+
+I also experimented with how much of the population to kill off. Killing off half is simple because you can mutate each of the survivors once to fill in the population again. To add more diversity to the search, however, you can keep, say, 20% of the population and fill in the 80% by repeatedly mutating the fittest 20%. This approach allows for more flexibility in the diversity of the population between generations.
+
+An addition strategy I tried was to add multiple tiers of mutation to a population. Say we decide to keep 20% of the population, which we will call tier 1. We fill in the next 20% by mutating each of the boards in tier 1, and call these mutated boards tier 2. We fill in the next 20% (tier 3) by mutating tier 2. These boards will be further from the optimal tier than the previous tier. We continue this process until the population is back at its original size. The advantage to this method is that you get several levels of diversity in your population. You keep your best boards, you add some slightly changed ones, and some more generously changed ones. You can try to improve your best boards while simultaneously probing other further boards to potentially avoid local maxima.  
 
 ### Best Boards
 
