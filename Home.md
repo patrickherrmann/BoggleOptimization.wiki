@@ -253,12 +253,6 @@ The average running time (in seconds) for each of these tests were as follows:
 
 The genetic algorithm finishes running more quickly than simulated annealing. The reason for this lies in the fact that solving a board is not a constant time operation. Boards with higher scores require more traversal of the data structures, and thus take longer to solve. The shorter running time of the genetic algorithm tells us, then, that more of its search is against lower-scoring boards.
 
-### Future Challenges
-
-Both optimization algorithms are very configurable. Simulated annealing is affected by the acceptance constant I called A in the acceptance probability equation above. The genetic algorithm is affected by the choice of population size. Both algorithms are affected by the mutation rate; when slightly altering a board, how different should it be on average?
-
-I've tweaked these parameters through experimentation to arrive at a configuration that performs well. It would be nice, however, to have more confidence that the parameters result in the strongest optimization algorithm for this problem. It is likely that there are different optimal constants for each lexicon, even. I'd like to treat the problem of finding algorithm parameters as its own optimization problem. Perhaps a set of simulated annealing parameters could be treated as a chromosome, and a genetic algorithm could be used to evolve an optimal simulated annealing algorithm for optimizing board score... These ideas sound fun but they require a lot of computing time, so I'll have to put them off for now.
-
 ### References
 These folks have made optimized boggle solvers and written about their search for dense boggle boards. Their research inspired my own investigation.
 -   [danvk](http://www.danvk.org/wp/category/boggle/)
